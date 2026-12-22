@@ -5,7 +5,7 @@ import path from "node:path"
 
 const backendUrl = process.env.BACKEND_URL ?? "http://localhost:3001"
 
-// Vite 6 blocks requests whose Host header isn't in `allowedHosts`. In staging
+// Vite blocks requests whose Host header isn't in `allowedHosts`. In staging
 // the ingress fronts us at e.g. `insurance-demo.openid4vc.staging.yivi.app`,
 // so the deployment passes that hostname via VITE_ALLOWED_HOSTS.
 const allowedHosts = (process.env.VITE_ALLOWED_HOSTS ?? "")

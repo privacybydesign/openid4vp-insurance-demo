@@ -1,7 +1,6 @@
-ignore:
-  # Go stdlib vulnerabilities embedded in the Node.js binary.
-  # These are not exploitable in a JavaScript runtime context and
-  # cannot be fixed without an upstream Node.js rebuild.
-  - package:
-      type: go-module
-      name: stdlib
+# No ignores: the images no longer contain anything the scan needs to skip.
+# The Go stdlib findings that used to be ignored here came from the esbuild
+# binary (a Go program), not from Node.js. Vite 8 no longer ships esbuild and
+# the esbuild that tsx pulls into the backend is built with a patched Go, so
+# new Go stdlib findings should surface and be fixed by bumping tsx/esbuild.
+ignore: []

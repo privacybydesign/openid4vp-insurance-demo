@@ -26,7 +26,7 @@ jobs:
       contents: read
     with:
       working-directory: backend
-      node-version: "22" # same as the node:22-alpine image
+      node-version: "26" # same major as the node:26.x-alpine image
       scripts: typecheck # tsc --noEmit; no lint/test/build scripts
       ignore-scripts: true
 
@@ -36,7 +36,7 @@ jobs:
       contents: read
     with:
       working-directory: frontend
-      node-version: "22" # same as the node:22-alpine image
+      node-version: "26" # same major as the node:26.x-alpine image
       scripts: typecheck build # tsc -b --noEmit, then tsc -b && vite build
       ignore-scripts: true
 
