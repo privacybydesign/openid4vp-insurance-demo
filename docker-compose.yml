@@ -101,7 +101,8 @@ services:
 
   backend:
     build: ./backend
-    command: ["npm", "run", "dev"]
+    # Same as `npm run dev`; npm is not in the image.
+    command: ["node_modules/.bin/tsx", "watch", "src/index.ts"]
     environment:
       # macOS Docker bind mounts don't deliver native fs events; tell tsx-watch's
       # chokidar to poll so file edits actually trigger restarts.

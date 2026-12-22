@@ -83,7 +83,7 @@ openid4vp-insurance-demo/
 │       ├── components/             TopNav, StepCard, QrCard, PolisnummerForm
 │       ├── api/                    typed client + polling
 │       └── lib/cn.ts               tailwind class merge
-├── backend/                        Node 22 + Express + TS
+├── backend/                        Node 26 + Express + TS
 │   ├── src/
 │   │   ├── routes/                 registreren, inloggen
 │   │   ├── eudi.ts                 passport/idcard/drivinglicence disclosure
@@ -152,8 +152,8 @@ curl -sS -X POST https://insurance-demo.openid4vc.staging.yivi.app/api/registrer
 ### Typecheck
 
 ```sh
-docker compose exec backend  npm run typecheck
-docker compose exec frontend npm run typecheck
+docker compose exec backend  node_modules/.bin/tsc --noEmit
+docker compose exec frontend node_modules/.bin/tsc -b --noEmit
 ```
 
 ## Project status
